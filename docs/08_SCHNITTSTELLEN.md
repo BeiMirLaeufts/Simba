@@ -58,3 +58,6 @@ Decoder-only Transformer, Konfig: `vocab_size, d_model, n_layer, n_head, context
 - `simba.model.export_web(model, tokenizer, out_dir, meta:dict)` schreibt Format 3.
 - `simba.train.train(cfg: dict, on_progress: Callable[[dict],None]|None)` – ruft `on_progress` bei jeder Evaluation mit einem History-Eintrag + optional Sample auf; liefert Modell + Tokenizer.
 - `simba.data.prepare(cfg) -> Path` – lädt/säubert Text und schreibt `data/corpus/train.txt`, `val.txt`.
+  - `cfg`: `{"corpus_dir": "data/corpus", "sources": ["sample", "gutenberg_de", "wikipedia_de"], "max_mb": 50, "val_fraction": 0.01, "seed": 42}`; Rückgabe ist `corpus_dir`.
+  - **Trenn-Konvention:** In `train.txt`/`val.txt` (UTF-8, `\n`-Zeilenenden) sind Dokumente durch die exakte Zeichenkette `<|endoftext|>` getrennt (`simba.data.SEPARATOR`), ohne zusätzliche Zeilenumbrüche. Die Zeichenkette kommt im Dokumenttext nie vor (wird beim Säubern entfernt). Tokenizer/Training splitten daran und setzen das Spezialtoken selbst.
+  - Zusätzlich `manifest.json` (Quellen, Dokumente, Zeichen, Verwerfungen je Filtergrund, `complete`); ein vollständiger Korpus mit gleichen Parametern wird nicht neu geladen.

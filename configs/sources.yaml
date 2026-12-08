@@ -14,3 +14,15 @@ sources:
     lizenz: ODC-By-1.0
     sprache: de
     freigegeben_von: null
+  - name: gutenberg_de
+    typ: http   # kuratierte Buchliste in src/simba/data/gutenberg_de.py
+    url: https://www.gutenberg.org/cache/epub/
+    lizenz: Public Domain (Project-Gutenberg-Lizenz für Kopf/Fuß, wird entfernt)
+    sprache: de
+    freigegeben_von: null
+  - name: sample
+    typ: lokal  # src/simba/data/sample_de.txt, selbst geschrieben
+    url: null
+    lizenz: Projekt-eigen
+    sprache: de
+    freigegeben_von: null
