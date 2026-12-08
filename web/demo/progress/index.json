@@ -1,0 +1,48 @@
+[
+ {
+  "run_id": "2026-12-08_0841_DEMO-ben_s0",
+  "user": "DEMO-ben",
+  "machine": "Laptop (DEMO)",
+  "device": "cpu",
+  "demo": true,
+  "model": {
+   "n_layer": 4,
+   "d_model": 128,
+   "n_head": 4,
+   "context": 256,
+   "vocab_size": 4096,
+   "params": 1050000
+  },
+  "status": "running",
+  "started_at": "2026-12-08T08:41:24Z",
+  "updated_at": "2026-12-08T10:38:24Z",
+  "step": 2600,
+  "max_steps": 8000,
+  "tokens_seen": 21299200,
+  "train_loss": 4.293,
+  "val_loss": 4.425
+ },
+ {
+  "run_id": "2026-12-07_0441_DEMO-alex_s0",
+  "user": "DEMO-alex",
+  "machine": "Gaming-PC (DEMO)",
+  "device": "cuda",
+  "demo": true,
+  "model": {
+   "n_layer": 4,
+   "d_model": 128,
+   "n_head": 4,
+   "context": 256,
+   "vocab_size": 4096,
+   "params": 1050000
+  },
+  "status": "finished",
+  "started_at": "2026-12-07T04:41:24Z",
+  "updated_at": "2026-12-07T10:41:24Z",
+  "step": 5000,
+  "max_steps": 5000,
+  "tokens_seen": 40960000,
+  "train_loss": 3.146,
+  "val_loss": 3.326
+ }
+]

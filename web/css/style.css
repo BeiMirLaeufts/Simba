@@ -1,0 +1,43 @@
+:root{--bg:#f7f6f2;--card:#fff;--fg:#1d1d1f;--muted:#6b6b72;--line:#e4e2dc;--accent:#d9822b;--accent2:#2b6cd9;--ok:#2f9e57;--warn:#c4472d;
+--s1:#d9822b;--s2:#2b6cd9;--s3:#8a4fd1;--s4:#2f9e57;--s5:#c4472d;--radius:14px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121214;--card:#1c1c20;--fg:#ececf0;--muted:#9a9aa5;--line:#2c2c33;--accent:#f0a04b;--accent2:#6b9cf0;--s1:#f0a04b;--s2:#6b9cf0;--s3:#b58cf0;--s4:#5cc983;--s5:#f07a5c}}
+:root[data-theme=dark]{--bg:#121214;--card:#1c1c20;--fg:#ececf0;--muted:#9a9aa5;--line:#2c2c33;--accent:#f0a04b;--accent2:#6b9cf0;--s1:#f0a04b;--s2:#6b9cf0;--s3:#b58cf0;--s4:#5cc983;--s5:#f07a5c}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;align-items:center;gap:1rem;padding:.8rem 1.2rem;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.02em}.logo span{color:var(--accent)}
+nav{display:flex;gap:.3rem;flex:1}
+nav a{color:var(--muted);text-decoration:none;padding:.35rem .75rem;border-radius:999px}
+nav a.active,nav a:hover{background:var(--bg);color:var(--fg)}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.55rem 1.1rem;cursor:pointer;font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+main{max-width:1150px;margin:0 auto;padding:1.2rem}
+h2{font-size:1.1rem;margin:1.6rem 0 .7rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem}
+.stat .k{color:var(--muted);font-size:.85rem}.stat .v{font-size:1.6rem;font-weight:700;margin-top:.2rem}
+.runs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.run h3{margin:0;font-size:1rem;display:flex;align-items:center;gap:.5rem}
+.run .meta{color:var(--muted);font-size:.85rem;margin:.2rem 0 .6rem;word-break:break-all}
+.run dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;margin:0;font-size:.9rem}.run dt{color:var(--muted)}.run dd{margin:0;text-align:right}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:.7rem}.bar>i{display:block;height:100%;background:var(--accent)}
+.badge{font-size:.72rem;padding:.1rem .5rem;border-radius:999px;background:var(--line);color:var(--muted);font-weight:600}
+.badge.live{background:var(--ok);color:#fff}.badge.demo{background:var(--warn);color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.chart{width:100%;height:auto;display:block}.chart text{fill:var(--muted);font-size:11px}.chart .grid line{stroke:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.85rem;margin-top:.5rem}
+.legend label{display:flex;align-items:center;gap:.35rem;cursor:pointer}
+.sample{border-left:3px solid var(--accent);padding:.2rem 0 .2rem .8rem;margin:.8rem 0}
+.sample .who{color:var(--muted);font-size:.8rem}.sample p{margin:.2rem 0;white-space:pre-wrap}.sample b{color:var(--accent)}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}.empty a{color:var(--accent2)}
+.banner{background:var(--warn);color:#fff;padding:.5rem 1rem;border-radius:10px;margin-bottom:1rem;font-weight:600}
+.muted{color:var(--muted)}footer{color:var(--muted);font-size:.8rem;text-align:center;padding:2rem 1rem}
+.chatbox{display:grid;gap:1rem}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:.7rem;resize:vertical}
+.out{white-space:pre-wrap;min-height:160px;font-size:1rem}.out .p{color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center}
+.controls label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted)}
+.note{background:var(--card);border:1px dashed var(--accent);border-radius:10px;padding:.7rem 1rem;font-size:.9rem}
+.cursor{display:inline-block;width:.5em;background:var(--accent);animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+@media (max-width:600px){main{padding:.8rem}.stat .v{font-size:1.3rem}header{padding:.6rem .8rem}}

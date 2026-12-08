@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simba – Ausprobieren</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦁</text></svg>">
+</head>
+<body>
+<header>
+  <div class="logo">Sim<span>ba</span></div>
+  <nav><a href="index.html">Dashboard</a><a href="chat.html" class="active">Ausprobieren</a></nav>
+  <button id="theme" class="btn ghost" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten">Hell/Dunkel</button>
+</header>
+<main class="chatbox">
+  <div class="note"><b>Ehrlich gesagt:</b> Simba ist ein sehr kleines, selbst trainiertes Modell. Es setzt Text fort, versteht aber nichts –
+    es erzählt oft Unsinn, wiederholt sich oder erfindet Wörter. Das ist normal und zeigt, wie weit das Training schon ist.
+    Alles läuft lokal in deinem Browser; nichts wird verschickt.</div>
+  <div class="card" id="modelInfo">Modell wird geladen …</div>
+  <div class="card">
+    <label for="prompt" class="muted">Textanfang (Simba schreibt weiter)</label>
+    <textarea id="prompt">Es war einmal</textarea>
+    <div class="controls" style="margin-top:.7rem">
+      <label>Temperatur: <span id="tempV">0.8</span><input type="range" id="temp" min="0" max="1.5" step="0.05" value="0.8"></label>
+      <label>Top-k: <span id="topkV">40</span><input type="range" id="topk" min="1" max="200" step="1" value="40"></label>
+      <label>Max. Tokens: <span id="maxV">200</span><input type="range" id="max" min="10" max="1000" step="10" value="200"></label>
+      <span style="flex:1"></span>
+      <button class="btn" id="go" disabled>Weiterschreiben</button>
+      <button class="btn ghost" id="stop" disabled>Stopp</button>
+    </div>
+  </div>
+  <div class="card"><div class="out" id="out"><span class="muted">Hier erscheint der Text – Token für Token.</span></div>
+    <div class="muted" id="speed" style="font-size:.8rem;margin-top:.5rem"></div></div>
+</main>
+<footer>Temperatur 0 = immer das wahrscheinlichste Token. Höher = wilder. Top-k begrenzt die Auswahl auf die k besten Kandidaten.</footer>
+<script type="module" src="js/chat.js"></script>
+</body>
+</html>
