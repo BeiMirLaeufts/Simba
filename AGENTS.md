@@ -1,34 +1,23 @@
-# Regeln für KI-Assistenten (Claude, ChatGPT, Copilot, Gemini, …)
+# Regeln für KI-Assistenten (Claude, ChatGPT, Gemini, …)
 
-Diese Datei ist **verbindlich**. Bei Widerspruch gilt: Anweisung des Menschen > AGENTS.md > restliche Doku.
+Verbindlich. Vorrang: Anweisung des Menschen > AGENTS.md > restliche Doku.
+Du hast kein Gedächtnis zwischen Sitzungen – das Repo ist dein Gedächtnis.
 
-## Vor jeder Arbeit
-1. `README.md`, diese Datei und `docs/06_ROADMAP.md` lesen.
-2. Genau **eine** Aufgabe aus der Roadmap (oder ein GitHub-Issue) bearbeiten. Ihre ID (z. B. `D-03`) im Branch, Commit und PR nennen.
-3. Die zur Aufgabe gehörende Spezifikation lesen (`docs/02`–`05`). Code muss der Spezifikation folgen.
-   Weicht er bewusst ab: Spezifikation im selben PR anpassen und begründen.
+## Ablauf (immer in dieser Reihenfolge)
+1. **Aufgabe wählen** – genau eine ID aus `docs/06_ROADMAP.md` oder ein Issue. Fertig, wenn die ID feststeht und `docs/LOGBUCH.md` (letzte Einträge) gelesen ist.
+2. **Spezifikation lesen** – das zur ID gehörende Kapitel in `docs/02`–`05`. Fertig, wenn du jedes Akzeptanzkriterium der Aufgabe benennen kannst.
+3. **Bauen** – Code in `src/simba/<modul>/`, Tests in `tests/`, Werte in `configs/*.yaml`. Weicht der Code bewusst von der Spezifikation ab, passe sie im selben PR an und begründe es.
+4. **Prüfen** – `pytest` und `ruff check` laufen **grün**; jedes Akzeptanzkriterium ist durch einen Test belegt.
+5. **Übergabe** – Roadmap-Haken setzen, Eintrag in `docs/LOGBUCH.md` (Datum, KI, ID, Ergebnis, nächster Schritt), Branch `<ki>/<ID>-kurz`, PR nach Vorlage. Berichte Grenzen und Fehlschläge wörtlich, Messwerte nur gemessen.
 
 ## Technik
-- Sprache: **Python 3.11+**. ML: **PyTorch**. Keine weiteren großen Frameworks ohne ADR (`docs/adr/`).
-- Code liegt in `src/simba/<modul>/`, Tests in `tests/` (pytest), Konfiguration in `configs/*.yaml`.
-- Jede Funktion mit Typ-Hinweisen; jedes Modul mit kurzem Docstring, der auf das Doku-Kapitel verweist.
-- Alles muss **klein lokal testbar** sein (Mini-Datensatz, Mini-Modell auf CPU in < 2 min).
-- Keine festen Pfade, keine Geheimnisse (API-Keys, Tokens) im Code. Geheimnisse nur über Umgebungsvariablen.
-- Daten (`data/`), Checkpoints und Logs **nie committen** (siehe `.gitignore`).
-- Deterministisch: Zufall immer über einen `seed` aus der Konfiguration.
+- Python 3.11+, PyTorch. Neue große Abhängigkeit = vorher ADR in `docs/adr/`.
+- Typ-Hinweise überall; Modul-Docstring verweist auf sein Doku-Kapitel.
+- **Klein testbar**: Mini-Daten (`tests/fixtures/`), Mini-Modell, CPU, unter 2 Minuten.
+- Pfade und Seeds aus der Konfiguration; Geheimnisse nur über Umgebungsvariablen.
+- `data/`, `runs/`, Checkpoints bleiben lokal (`.gitignore`).
 
-## Daten & Recht (nicht verhandelbar)
-- Nur Quellen aus `configs/sources.yaml`, deren Lizenz das Training erlaubt (siehe `docs/03_DATENQUELLEN.md`).
-- `robots.txt` beachten, Rate-Limit einhalten, eindeutigen User-Agent setzen.
-- Keine Logins umgehen, keine Paywalls, keine privaten Daten, keine personenbezogenen Daten sammeln.
-
-## Fertig heißt
-- [ ] Tests geschrieben und grün (`pytest`)
-- [ ] `ruff check` ohne Fehler
-- [ ] Roadmap-Eintrag abgehakt, ggf. Doku aktualisiert
-- [ ] PR-Beschreibung nach Vorlage: was, warum, wie getestet, offene Punkte
-- [ ] Ehrlich berichten, was nicht funktioniert. Keine erfundenen Ergebnisse oder Messwerte.
-
-## Übergabe
-Am Ende jeder Sitzung einen Absatz in `docs/LOGBUCH.md` anhängen: Datum, KI/Modell, Aufgabe, Ergebnis, nächster Schritt.
-Die nächste KI hat kein Gedächtnis – nur das Repo.
+## Daten & Recht (harte Leitplanken)
+- Nur Quellen aus `configs/sources.yaml` mit gesetztem `freigegeben_von` (setzen nur Menschen). Neue Quellen schlägst du per Issue vor.
+- Crawler: `robots.txt` befolgen, Rate-Limit einhalten, User-Agent aus der Konfig.
+- Nur öffentlich frei zugängliche Inhalte; PII-Filter bleibt aktiv. Details: `docs/03_DATENQUELLEN.md`.
