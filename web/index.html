@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simba – Trainings-Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦁</text></svg>">
+</head>
+<body>
+<header>
+  <div class="logo">Sim<span>ba</span></div>
+  <nav><a href="index.html" class="active">Dashboard</a><a href="chat.html">Ausprobieren</a></nav>
+  <button id="theme" class="btn ghost" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten">Hell/Dunkel</button>
+</header>
+<main>
+  <div id="demoBanner" class="banner" hidden>DEMO-Daten – erfunden, nur zur Vorschau. Echte Daten ohne <code>?demo=1</code>.</div>
+  <section class="grid" id="stats"></section>
+  <h2>Läufe</h2>
+  <section class="grid runs" id="runs"></section>
+  <h2>Loss-Kurven</h2>
+  <div class="card">
+    <div class="controls" style="margin-bottom:.5rem">
+      <label style="flex-direction:row;gap:.4rem;align-items:center"><input type="checkbox" id="showTrain" checked> train_loss (gestrichelt)</label>
+      <label style="flex-direction:row;gap:.4rem;align-items:center"><input type="checkbox" id="showVal" checked> val_loss (durchgezogen)</label>
+    </div>
+    <div id="chart"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <h2>Letzte Text-Samples</h2>
+  <div class="card" id="samples"></div>
+  <p class="muted" id="updated"></p>
+</main>
+<footer>Simba – ein eigenes kleines Sprachmodell. Aktualisiert sich alle 60 Sekunden.</footer>
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

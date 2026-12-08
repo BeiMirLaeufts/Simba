@@ -1,0 +1,28 @@
+# Freigegebene Datenquellen. Nur Menschen setzen freigegeben_von. Siehe docs/03_DATENQUELLEN.md
+user_agent: "SimbaBot/0.1 (+https://github.com/BeiMirLaeufts/Simba)"
+rate_limit_per_host: 1.0   # Anfragen pro Sekunde
+sources:
+  - name: wikipedia_de
+    typ: dump
+    url: https://dumps.wikimedia.org/dewiki/latest/dewiki-latest-pages-articles.xml.bz2
+    lizenz: CC-BY-SA-4.0
+    sprache: de
+    freigegeben_von: null
+  - name: fineweb2_de
+    typ: dataset
+    url: HuggingFaceFW/fineweb-2   # Teilmenge deu_Latn
+    lizenz: ODC-By-1.0
+    sprache: de
+    freigegeben_von: null
+  - name: gutenberg_de
+    typ: http   # kuratierte Buchliste in src/simba/data/gutenberg_de.py
+    url: https://www.gutenberg.org/cache/epub/
+    lizenz: Public Domain (Project-Gutenberg-Lizenz für Kopf/Fuß, wird entfernt)
+    sprache: de
+    freigegeben_von: null
+  - name: sample
+    typ: lokal  # src/simba/data/sample_de.txt, selbst geschrieben
+    url: null
+    lizenz: Projekt-eigen
+    sprache: de
+    freigegeben_von: null
