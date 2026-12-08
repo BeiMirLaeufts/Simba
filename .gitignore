@@ -7,3 +7,5 @@ __pycache__/
 .venv/
 .env
 wandb/
+trainer/config.local.json
+!models/*/weights.bin
