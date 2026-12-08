@@ -1,0 +1,5 @@
+seed: 42
+model: {n_layer: 4, d_model: 128, n_head: 4, context: 256, vocab_size: 4096}
+train: {batch_size: 32, lr: 3.0e-3, warmup_steps: 100, max_steps: 2000, eval_every: 200, device: auto}
+data: {tokens_dir: data/tokens}
+out_dir: runs/s0

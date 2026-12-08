@@ -1,0 +1,15 @@
+seed: 42
+languages: [de, en]
+min_lang_score: 0.65
+quality:
+  min_chars: 200
+  min_words: 50
+  max_mean_word_len: 12
+  min_alpha_ratio: 0.7
+  max_duplicate_line_ratio: 0.3
+dedup:
+  minhash_perms: 128
+  jaccard_threshold: 0.8
+mix:            # Anteile am Trainingsmix
+  wikipedia_de: 0.3
+  fineweb2_de: 0.7

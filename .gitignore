@@ -1,0 +1,9 @@
+data/
+runs/
+*.pt
+*.bin
+*.zst
+__pycache__/
+.venv/
+.env
+wandb/
